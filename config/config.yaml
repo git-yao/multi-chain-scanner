@@ -1,0 +1,42 @@
+# 多链配置
+chains:
+  - chain_id: "eth-mainnet"
+    chain_type: "ethereum"
+    rpc_url: "https://mainnet.infura.io/v3/YOUR_API_KEY"
+    contract_configs:
+      - contract_address: "0xdAC17F958D2ee523a2206206994597C13D831ec7" # USDT
+        start_block: 463442 # USDT部署块高
+        topic0: "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef" # Transfer事件签名
+  - chain_id: "bsc-mainnet"
+    chain_type: "ethereum"
+    rpc_url: "https://bsc-mainnet.infura.io/v3/YOUR_API_KEY" # BSC
+    contract_configs:
+      - contract_address: "0xB8c77482e45F1F44dE1745F52C74426C631bDD52" # BNB代币
+        start_block: 1 # BSC起始块
+        topic0: "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef" # Transfer事件签名
+  - chain_id: "sol-mainnet"
+    chain_type: "solana"
+    rpc_url: "https://api.mainnet-beta.solana.com" # Solana
+    contract_configs:
+      - contract_address: "So11111111111111111111111111111111111111112" # SOL native token
+        start_block: 0 # Solana从创世块开始
+
+# 扫描参数配置
+scan:
+  max_batch: 50 # 单次最大扫块数
+  scan_interval: 180 # 定时扫描间隔(秒)
+  max_concurrency: 1 # 最大并发数
+  retry_max: 3 # RPC请求重试次数
+  retry_delay: 2s # 重试延迟(秒)
+
+# 数据库配置
+database:
+  dsn: "root:123456@tcp(127.0.0.1:3306)/chain_scanner?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 20
+  max_idle_conns: 10
+  conn_max_lifetime: 3600s # 连接最大存活时间(秒)
+
+# 日志配置
+logger:
+  level: "info"
+  path: "./logs"
